@@ -1,0 +1,61 @@
+import React, { useState } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+import Signup from "./components/Signup";
+import Login from "./components/Login";
+import Tasks from "./components/Tasks";
+
+function App() {
+  const [token, setToken] = useState(
+    localStorage.getItem("token") || null
+  );
+
+  return (
+    <BrowserRouter>
+      <Routes>
+
+        {/* Default Route */}
+        <Route
+          path="/"
+          element={
+            token ? (
+              <Navigate to="/tasks" />
+            ) : (
+              <Navigate to="/login" />
+            )
+          }
+        />
+
+        {/* Signup */}
+        <Route
+          path="/signup"
+          element={<Signup />}
+        />
+
+        {/* Login */}
+        <Route
+          path="/login"
+          element={<Login setToken={setToken} />}
+        />
+
+        {/* Tasks */}
+        <Route
+          path="/tasks"
+          element={
+            token ? (
+              <Tasks
+                token={token}
+                setToken={setToken}
+              />
+            ) : (
+              <Navigate to="/login" />
+            )
+          }
+        />
+
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
